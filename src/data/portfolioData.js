@@ -9,10 +9,11 @@ export const portfolioData = {
     initials: "MS",
     role: "Computer Science Undergraduate | Systems & Algorithms | Machine Learning",
     bio:
-      "I'm a Computer Science undergraduate at PES University (CGPA 9.29/10) who enjoys learning by " +
-      "building. My work spans systems programming, networking, cryptography, and machine learning—" +
-      "from implementing classical algorithms from scratch to developing software that solves " +
-      "real-world problems.",
+  "Most of my projects begin with curiosity rather than an application. I'm a " +
+  "Computer Science undergraduate at PES University (CGPA 9.29/10) who enjoys " +
+  "taking concepts that interest me—whether in cryptography, distributed systems, " +
+  "networking, or machine learning—and implementing them from scratch to understand " +
+  "how they work in practice.",
     location: "Bengaluru, India",
     resumeUrl: "/resume.pdf",
     availableForWork: true,
@@ -73,6 +74,18 @@ export const portfolioData = {
       demo: "",
       featured: true,
     },
+    {
+      title: "Distributed Rate Limiter",
+      description:
+    "Built a distributed token bucket rate limiter using FastAPI and Redis to enforce " +
+    "consistent request limits across multiple API instances. Validated correctness " +
+    "through concurrent load testing, identified a race condition under high contention, " +
+    "and resolved it using an atomic Redis Lua script.",
+      tech: ["Python", "FastAPI", "Redis", "Docker"],
+      github: "https://github.com/is-stuthi/distributed-rate-limiter",
+      demo: "",
+      featured: true,
+},
     {
       title: "Probabilistic Personality Classification Engine",
       description:
@@ -153,6 +166,6 @@ export const portfolioData = {
     "CNR Scholarship — 40% tuition, third-semester academic performance",
     "Cisco Networking Academy — Introduction to Cybersecurity",
     "CodeChef & HackerRank — C Programming and Python (Basic) certifications",
-    "14+ years of Bharatanatyam classical dance training, Junior & Senior Board certified",
+    "14+ years of Bharatanatyam classical dance training, Junior & Senior Karnataka Board certified",
   ],
 };

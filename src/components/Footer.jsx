@@ -17,7 +17,7 @@ export default function Footer() {
     <footer className="border-t border-border px-6 md:px-8 py-8">
       <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="font-mono-label text-xs text-zinc-500">
-          © {year} {personal.name}. Built with Next.js &amp; Tailwind CSS.
+          ©{year} {personal.name}. Always learning, always building.
         </p>
         <div className="flex items-center gap-5">
           {links.map(({ href, icon: Icon, label }) => (
