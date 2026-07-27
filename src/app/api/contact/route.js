@@ -1,9 +1,11 @@
 // src/app/api/contact/route.js
-// Minimal contact-form endpoint. Right now it just validates input and logs it.
-// To actually deliver emails, wire in a provider such as Resend (recommended,
-// free tier available) — see SETUP.md for a 5-minute walkthrough.
+// Sends a real email to you whenever someone submits the contact form,
+// using Resend (https://resend.com).
 
 import { NextResponse } from "next/server";
+import { Resend } from "resend";
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(request) {
   try {
@@ -16,23 +18,20 @@ export async function POST(request) {
       );
     }
 
-    // TODO: send an email here, e.g. with Resend:
-    //
-    // import { Resend } from "resend";
-    // const resend = new Resend(process.env.RESEND_API_KEY);
-    // await resend.emails.send({
-    //   from: "portfolio@yourdomain.com",
-    //   to: "stuthi.mullunja@gmail.com",
-    //   subject: `Portfolio message from ${name}`,
-    //   text: `From: ${name} <${email}>\n\n${message}`,
-    // });
-
-    console.log("New portfolio contact message:", { name, email, message });
+    await resend.emails.send({
+      // Must be "onboarding@resend.dev" until you verify your own domain in Resend.
+      from: "Portfolio Contact Form <onboarding@resend.dev>",
+      to: "stuthi.mullunja@gmail.com",
+      replyTo: email,
+      subject: `New portfolio message from ${name}`,
+      text: `From: ${name} (${email})\n\n${message}`,
+    });
 
     return NextResponse.json({ ok: true }, { status: 200 });
   } catch (err) {
+    console.error("Contact form error:", err);
     return NextResponse.json(
-      { error: "Could not process the message." },
+      { error: "Could not send the message." },
       { status: 500 }
     );
   }
